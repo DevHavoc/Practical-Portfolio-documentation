@@ -16,6 +16,8 @@
 - [Preventing Two Servers from Saving the Same Update](40-distributed-sync-leases-and-atomic-publication.md) · [code example](40-distributed-sync-leases-and-atomic-publication.md#code-example)
 - [Checking What a Merge and Deployment Will Include](44-merge-readiness-and-deployment-boundaries.md) · [code example](44-merge-readiness-and-deployment-boundaries.md#code-example)
 
+- [Dashboard Read Model Synchronization](47-dashboard-read-model-synchronization.md) · [code example](47-dashboard-read-model-synchronization.md#code-example)
+
 ## Code example
 
 ```csharp

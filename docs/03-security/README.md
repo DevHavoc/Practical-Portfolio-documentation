@@ -10,6 +10,8 @@
 - [User Overview Permission Gating](32-user-overview-permission-gating.md) · [code example](32-user-overview-permission-gating.md#code-example)
 - [Giving Existing Admins the Missing User Overview Access](42-backfilling-native-access-for-existing-admins.md) · [code example](42-backfilling-native-access-for-existing-admins.md#code-example)
 
+- [Field-Level Sensitive Data Visibility](48-sensitive-data-visibility.md) · [code example](48-sensitive-data-visibility.md#code-example)
+
 ## Code example
 
 ```csharp

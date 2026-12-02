@@ -13,6 +13,8 @@
 - [Batch Access Registration and DbContext Concurrency](31-batch-access-registration-and-dbcontext-concurrency.md) · [code example](31-batch-access-registration-and-dbcontext-concurrency.md#code-example)
 - [Preparing Report Data in the Background](39-background-report-sync-with-hosted-services.md) · [code example](39-background-report-sync-with-hosted-services.md#code-example)
 
+- [Department Management with Hierarchy and Lifecycle Rules](46-department-management.md) · [code example](46-department-management.md#code-example)
+
 ## Code example
 
 ```csharp
