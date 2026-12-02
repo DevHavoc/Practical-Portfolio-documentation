@@ -24,7 +24,7 @@ Para facilitar a navegação, os estudos de caso foram organizados e centralizad
 - [Department Management with Hierarchy and Lifecycle Rules](./docs/01-backend/46-department-management.md) — Lifecycle rules, hierarchy validation, and safe deletion across a layered .NET application.
 - [Dashboard Read Model Synchronization](./docs/05-cloud/47-dashboard-read-model-synchronization.md) — Background synchronization and prepared data for a responsive dashboard.
 - [Field-Level Sensitive Data Visibility](./docs/03-security/48-sensitive-data-visibility.md) — Permission-aware access to sensitive fields.
-- [InputUtilsHotfix for Lethal Company](./docs/Mods/49-inpututilshotfix-lethal-company.md) — Investigating an asset loading failure and building a narrowly scoped recovery plugin.
+- [InputUtilsHotfix for Lethal Company](./docs/Mods/Lethal%20Company%20Mods/49-inpututilshotfix-lethal-company.md) — Investigating an asset loading failure and building a narrowly scoped recovery plugin.
 
 [Browse the latest case studies](./docs/README.md)
 

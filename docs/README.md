@@ -16,4 +16,4 @@ These reports document selected engineering work through the problem, investigat
 
 ## Mods
 
-- [InputUtilsHotfix: Recovering a Unity Asset Bundle During Menu Startup](Mods/49-inpututilshotfix-lethal-company.md)
+- [InputUtilsHotfix: Recovering a Unity Asset Bundle During Menu Startup](Mods/Lethal%20Company%20Mods/49-inpututilshotfix-lethal-company.md)
