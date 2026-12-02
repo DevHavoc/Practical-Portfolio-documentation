@@ -15,20 +15,18 @@ Para facilitar a navegação, os estudos de caso foram organizados e centralizad
 *   🛡️ **[security](./docs/03-security)** — Identity, multi-tenancy isolation, resource authorization, and security edge cases.
 *   🌐 **[frontend](./docs/04-frontend)** — Enterprise UI synchronization, SAPUI5 state machine, and client-side integrations.
 *   ☁️ **[cloud](./docs/05-cloud)** — Deployment troubleshooting, production debugging methodologies, and infrastructure logs.
+*   🎮 **[mods](./docs/Mods)** — Debugging and compatibility work for game modifications.
 
 ---
 
 ## Recent Case Studies
 
-The latest implementation series covers administrative workflows, access registration, permission enforcement, dashboard summaries, and financial-report query optimization. Each case separates delivered behavior from validation limits and future improvements.
+- [Department Management with Hierarchy and Lifecycle Rules](./docs/01-backend/46-department-management.md) — Lifecycle rules, hierarchy validation, and safe deletion across a layered .NET application.
+- [Dashboard Read Model Synchronization](./docs/05-cloud/47-dashboard-read-model-synchronization.md) — Background synchronization and prepared data for a responsive dashboard.
+- [Field-Level Sensitive Data Visibility](./docs/03-security/48-sensitive-data-visibility.md) — Permission-aware access to sensitive fields.
+- [InputUtilsHotfix for Lethal Company](./docs/Mods/49-inpututilshotfix-lethal-company.md) — Investigating an asset loading failure and building a narrowly scoped recovery plugin.
 
-- [List Filtering, Sorting and Bulk Action Consistency](./docs/04-frontend/29-list-filtering-sorting-and-bulk-actions.md)
-- [Selection-Aware Exports and Report Boundaries](./docs/02-data/30-selection-aware-exports-and-report-boundaries.md)
-- [Batch Access Registration and DbContext Concurrency](./docs/01-backend/31-batch-access-registration-and-dbcontext-concurrency.md)
-- [User Overview Permission Gating](./docs/03-security/32-user-overview-permission-gating.md)
-- [Summary Cards, Result Counts and Pagination](./docs/04-frontend/33-summary-cards-result-counts-and-pagination.md)
-- [Financial Report Query Optimization with OpenProject](./docs/02-data/34-dre-openproject-query-optimization.md)
-- [Regression Testing and Evidence-Driven Delivery](./docs/05-cloud/35-regression-testing-and-evidence-driven-delivery.md)
+[Browse the latest case studies](./docs/README.md)
 
 ---
 
@@ -89,8 +87,8 @@ The examples explain engineering decisions without exposing complete private app
 
 ## 🌐 Author & Connect
 
-- **GitHub:** [DevHavoc](https://github.com)
-- **LinkedIn:** [Victor Ferreira Guimarães](https://linkedin.com)
+- **GitHub:** [DevHavoc](https://github.com/DevHavoc)
+- **LinkedIn:** [Victor Ferreira Guimarães](https://www.linkedin.com/in/victor-ferreira-guimar%C3%A3es-1066b5300/)
 
 
 ## New implementation series
