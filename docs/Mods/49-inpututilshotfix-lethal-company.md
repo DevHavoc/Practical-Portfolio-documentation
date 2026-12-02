@@ -2,11 +2,11 @@
 
 ## Problem
 
-In a large Lethal Company mod profile, InputUtils 0.7.14 logged a failure to load its popover prefab. The asset file was present, but the menu Prefix later attempted to instantiate a null result and threw during menu startup. The immediate cause of the startup interruption was confirmed in the InputUtils code and log; the lower-level reason Unity could not resolve the prefab in that profile was not established.
+In a large Lethal Company mod profile, InputUtils 0.7.14 logged a failure to load its popover prefab. The asset file was present, but the menu Prefix later attempted to instantiate a null result and threw during menu startup. The immediate cause of the startup interruption was confirmed in the InputUtils code and log; the lower-level reason Unity could not resolve the prefab in that profile was not established. (I was just trying to play modded lethal company with my friends ;-;)
 
 The objective was to recover the required InputUtils asset when safe, and otherwise let menu startup continue without broadly suppressing exceptions from unrelated mods.
 
-## Context
+## Technical Context
 
 The hotfix is an independent BepInEx 5 plugin for the specific InputUtils 0.7.14 binary and Unity 2022.3 environment. It uses Harmony to guard only the reviewed InputUtils menu code paths.
 
