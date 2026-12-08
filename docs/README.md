@@ -5,6 +5,7 @@ These reports document selected engineering work through the problem, investigat
 ## Backend
 
 - [Department Management with Hierarchy and Lifecycle Rules](01-backend/46-department-management.md)
+- [Date-Scoped GLPI Ticket Synchronization](01-backend/50-glpi-date-scoped-ticket-synchronization.md)
 
 ## Cloud and Background Processing
 
