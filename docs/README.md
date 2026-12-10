@@ -15,6 +15,10 @@ These reports document selected engineering work through the problem, investigat
 
 - [Field-Level Sensitive Data Visibility](03-security/48-sensitive-data-visibility.md)
 
+## Quality Assurance
+
+- [Quality Assurance & BDD Engineering Playbook](QA/qa-bdd-engineering-playbook.md)
+
 ## Mods
 
 - [InputUtilsHotfix: Recovering a Unity Asset Bundle During Menu Startup](Mods/Lethal%20Company%20Mods/49-inpututilshotfix-lethal-company.md)

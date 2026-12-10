@@ -15,6 +15,7 @@ Para facilitar a navegação, os estudos de caso foram organizados e centralizad
 *   🛡️ **[security](./docs/03-security)** — Identity, multi-tenancy isolation, resource authorization, and security edge cases.
 *   🌐 **[frontend](./docs/04-frontend)** — Enterprise UI synchronization, SAPUI5 state machine, and client-side integrations.
 *   ☁️ **[cloud](./docs/05-cloud)** — Deployment troubleshooting, production debugging methodologies, and infrastructure logs.
+*   🧪 **[QA](./docs/QA)** — Behavioral test design, Gherkin, and test automation practice.
 *   🎮 **[mods](./docs/Mods)** — Debugging and compatibility work for game modifications.
 
 ---
