@@ -106,22 +106,6 @@ Feature: Unified Goal Registration Form
     And I remove the metric "Punctuality"
     Then the metrics table should display only "Schedule Compliance" and "Full Attendance"
     And the "Employee" and "Title" fields should remain populated
-
-  @CT-04 @validation @regression
-  Scenario Outline: Validate required fields and preserve user input on error
-    Given I have entered valid values in the form, including an approval metric
-    When I submit the form with "<missing_field>" cleared
-    Then the system should prevent saving and display "<error_message>"
-    And the other entered values and metrics should remain in the form
-
-    Examples:
-
-      | missing_field | error_message               |
-      | Employee      | Employee field is required  |
-      | Title         | Title field is required     |
-      | Description   | Description is required     |
-      | Start Date    | Start Date is required      |
-      | End Date      | End Date is required        |
 ```
 
 ---
