@@ -1,60 +1,109 @@
-# 1. QA and BDD Engineering Playbook
+# 1. Quality Assurance & BDD Engineering Playbook
 
-From a full-stack background in .NET and SAPUI5, I started applying QA and BDD to business workflows I could exercise in a browser. I use Gherkin to agree on what should happen before deciding how to test it or whether to automate it.
+I came to QA from full-stack development with .NET, C#, SAPUI5, SQL, and Clean Architecture. This playbook records what I learned while turning business requirements into Gherkin scenarios and preparing those scenarios for automation with Cucumber.
 
-## How I write a scenario
+## Why I use Gherkin
 
-1. Start with the business rule and identify where a user can observe the outcome.
-2. Put the starting state in `Given`, the action in `When`, and the observable result in `Then`.
-3. Use a shared `Background` for preconditions that apply to every scenario. Use a `Scenario Outline` when the same behavior needs to be checked on several screens or with several sets of data.
-4. Keep the acceptance criteria short. Record the test account or role, environment, build, actual result, and evidence in the execution notes.
+When something looks wrong in the UI, I start with the business rule and work out what would prove it holds. Gherkin gives me something I can review with the people who define the requirement before I write any automation.
 
-A `.feature` file holds the specification. Cucumber step definitions bind those steps to executable actions and assertions. I tag the example scenarios with test case IDs so an execution result can point back to the specification.
+```text
+Business rule → Gherkin scenario → Step definition → Observable result
+```
 
-## What changed in my drafts
+## Gherkin and Cucumber
 
-- My first drafts read like numbered click instructions. They worked as manual procedures, but some steps mixed prerequisites, actions, and checks. Rewriting them in Gherkin made it easier to spot missing expected outcomes.
-- I started checking whether a field still existed before copying steps from an older screenshot. A selector that disappeared after a redesign can make an otherwise plausible test impossible to execute as written.
-- I now record the exact response and recheck the saved record when persistence matters. A success notification can be visible even when the change disappears after reopening the form.
+I write the expected behavior in a `.feature` file using `Given`, `When`, and `Then`. If the requirement is about the interface, the scenario describes what the user should see or be able to do.
 
-## Example: Unified goal registration form
+Step definitions are the code that runs the steps and checks their results. A step definition can use Playwright to operate the browser and make an assertion.
 
-The old form used a wizard. In this example, the goal details, validity period, and approval metrics belong on a single page. Both the saved record and the form state matter when the user adds or edits metrics.
+### What goes in a feature file
+
+| Keyword | Use |
+| --- | --- |
+| `Feature` | Names the capability being tested and the business value it delivers. |
+| `Background` | Sets up the state shared by the scenarios in a feature or rule. |
+| `Scenario` | Describes one rule, workflow, or expected outcome. |
+| `Given` | Describes the state that exists before the action. |
+| `When` | Describes the action or event under test. |
+| `Then` | Describes the observable result that shows whether the behavior worked. |
+| `Scenario Outline` | Runs the same behavior with each set of data in `Examples`. |
+| `@tags` | Filters suites or links runs to cases, such as `@smoke`, `@regression`, and `@CT-01`. |
+
+## What I changed in my first drafts
+
+### Numbered instructions and Gherkin
+
+My first drafts followed a manual test template with preconditions, numbered instructions, and an expected result. That was useful in the test management tool. To make the same case readable by Cucumber, I rewrote it using `Given`, `When`, `Then`, `And`, and `But`.
+
+### Separating setup, actions, and checks
+
+I used to write “Given I fill in all fields” and put the click on Save in the `Then`. Reading the steps back made it clear that the setup, the action, and the check needed their own lines.
+
+- `Given I am authenticated and on the New Goal screen` establishes the starting point.
+- `When I fill in the form and click Save` describes the action under test.
+- `Then the goal should be registered` states the expected result. In the example below, I verify this by looking for the goal in the list.
+
+### Feature file syntax
+
+I put a scenario above its feature, left out `# language: pt` when using Portuguese keywords, and used `CT-01:` as a scenario header. I learned to start with a single `Feature`, add an optional `Background` for shared setup, and use `Scenario` or `Example` for an individual case. For data-driven cases I use `Scenario Outline` with `Examples`. A tag such as `@CT-01` preserves the link to the test case.
+
+### Testing a screen after a redesign
+
+I initially spent time looking for old wizard buttons before checking what the redesign was supposed to change. Now I compare the old and new workflows and write down the behaviors I need to verify.
+
+1. Check which parts of the screen were removed or consolidated.
+2. Complete the workflow with valid data.
+3. Add, edit, and delete items in the form and check that the other inputs stay populated.
+4. Test empty required fields, invalid date ranges, whether input survives a validation error, and which actions each profile can access.
+
+## Case study: Moving goal registration to one form
+
+The goal registration workflow used a multi-step wizard. The single-page version removed the progress bar and step navigation. The test design also covered the existing business rules, validation, and access permissions.
 
 ## Code example
 
-These scenarios are a portfolio specification. They have no step definitions or automated run.
+I wrote the scenarios below as a portfolio example. Step definitions and an automated run are still pending.
 
 ```gherkin
-Feature: Unified goal registration
+# language: en
+Feature: Unified Goal Registration Form
+  As an authenticated system user
+  I want to register a new goal on a single unified screen
+  So that I can complete the workflow faster without multi-step Wizard navigation
 
   Background:
-    Given the user is authorized to register goals for an active organization
-    And the user has opened the new goal form
+    Given I am authorized to register goals for an active organization
+    And I am on the new goal form
 
-  @CT-01 @ui
-  Scenario: Open the unified form
-    Then the form displays the goal details, approval metrics and validity period on one page
-    And the Save and Cancel actions are available
-    And wizard navigation is absent
+  @CT-01 @ui @smoke
+  Scenario: Validate unified form layout and Wizard removal
+    Then the goal details, approval metrics and validity period should be visible on one page
+    And the form should offer Save and Cancel actions
+    But the form should not display wizard navigation
 
   @CT-02 @happy-path
-  Scenario: Save a goal
-    When the user saves a complete goal titled "Onboarding completion"
-    Then "Onboarding completion" appears in the goals list
+  Scenario: Successfully register a complete goal
+    When I submit a complete goal titled "Onboarding completion"
+    Then the application should confirm that the goal was saved
+    And "Onboarding completion" should appear in the goals list
 
-  @CT-03 @form-state
-  Scenario: Edit metrics while retaining the goal details
-    Given the user has selected an employee and entered a title
-    And the form contains the metrics "Attendance" and "Punctuality"
-    When the user adds "Schedule Compliance", renames "Attendance" to "Full Attendance", and removes "Punctuality"
-    Then the metrics list contains "Schedule Compliance" and "Full Attendance"
-    And the employee and title remain populated
+  @CT-03 @metrics @state
+  Scenario: Manage multiple approval metrics without losing form data
+    Given I have already filled in the "Employee" and "Title" fields
+    When I add the metrics "Schedule Compliance", "Attendance", and "Punctuality"
+    And I edit the metric "Attendance" to "Full Attendance"
+    And I remove the metric "Punctuality"
+    Then the metrics table should display only "Schedule Compliance" and "Full Attendance"
+    And the "Employee" and "Title" fields should remain populated
 ```
 
-## Further work
+## Testing roadmap
 
-The case studies in the [QA index](README.md) cover manual validation and test design. My next automation steps are to bind a small set of stable scenarios in Cucumber.js or Reqnroll, then exercise the browser and API flows in CI.
+* [x] **BDD Fundamentals & Gherkin Syntax** (`Feature`, `Background`, `Scenario Outline`, `Tags`)
+* [x] **Test Case Design & PBI Analysis** (Happy Path, Boundary Analysis, State Persistence, Regression)
+* [ ] **Cucumber Step Definitions** (C# / Reqnroll & JavaScript / Cucumber.js)
+* [ ] **End-to-End UI Automation** (Playwright)
+* [ ] **API Testing & CI/CD Integration** (REST API validation & automated smoke runs on GitHub Actions)
 
 ## References
 
