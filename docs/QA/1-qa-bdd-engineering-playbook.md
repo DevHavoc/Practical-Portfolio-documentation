@@ -56,6 +56,21 @@ I initially spent time looking for old wizard buttons before checking what the r
 3. Add, edit, and delete items in the form and check that the other inputs stay populated.
 4. Test empty required fields, invalid date ranges, whether input survives a validation error, and which actions each profile can access.
 
+## Test paths I use when designing cases
+
+I use these labels to check which outcomes a test plan covers. The same **Save** action in the task-list form gives me four different questions to ask.
+
+| Path | What to check | Task-list example |
+| --- | --- | --- |
+| **Happy path** | The usual workflow succeeds with valid data and the required access. | Select an employee, add tasks, save, and reopen the list to verify the tasks and their required flags. |
+| **Alternate path** | Another supported workflow reaches a valid outcome. | Copy tasks from an existing list, save the destination list, and check that the original list still has its tasks. |
+| **Sad path** | An expected business rule rejects the action and gives the user a way to correct it. | Try to save without choosing an employee. Verify that the field is flagged. Select an employee and retry. |
+| **Tragic path** | An unexpected failure interrupts a valid operation. Check what the user sees and what actually persisted. | If saving fails because the service is unavailable, verify that the form shows a failure, keeps the entered data, and does not create a duplicate when the user retries. |
+
+I use **negative testing** for checks such as missing input, denied access, and failures during an otherwise valid flow. A **boundary case** checks a specific limit and can belong to any path. If a rule requires at least one task, I test zero tasks and one task to check both sides of that limit.
+
+For persistence tests, I capture the message and reopen the record. In the [Super flag case](6-super-flag-persistence.md), the screen confirmed the update, but the flag reopened with its old value. That result would have been missed if the test stopped at the notification.
+
 ## Case study: Moving goal registration to one form
 
 The goal registration workflow used a multi-step wizard. The single-page version removed the progress bar and step navigation. The test design also covered the existing business rules, validation, and access permissions.
