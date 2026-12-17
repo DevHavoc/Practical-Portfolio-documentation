@@ -17,7 +17,7 @@ These reports document selected engineering work through the problem, investigat
 
 ## Quality Assurance
 
-- [Quality Assurance & BDD Engineering Playbook](QA/qa-bdd-engineering-playbook.md)
+- [QA playbook and case studies](QA/README.md)
 
 ## Mods
 
